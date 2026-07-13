@@ -119,6 +119,25 @@
             </div>
         @endif
 
+        <!-- Related Events Section -->
+        @if(isset($relatedEvents) && $relatedEvents->count() > 0)
+            <div class="mt-12">
+                <h2 class="text-2xl font-bold mb-6 text-gray-800">Event Terkait</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                    @foreach($relatedEvents as $relatedEvent)
+                        <x-event-card
+                            :title="$relatedEvent->judul"
+                            :date="$relatedEvent->tanggal_waktu"
+                            :location="$relatedEvent->lokasi"
+                            :price="$relatedEvent->tikets->min('harga')"
+                            :image="$relatedEvent->gambar"
+                            :href="route('events.show', $relatedEvent)"
+                        />
+                    @endforeach
+                </div>
+            </div>
+        @endif
+
         <!-- Back Button -->
         <div class="mt-8">
             <a href="{{ route('home') }}" class="btn btn-outline btn-wide">
