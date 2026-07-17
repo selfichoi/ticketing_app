@@ -69,14 +69,21 @@
                         @enderror
                     </div>
 
-                    <!-- Lokasi -->
+                    <!-- Lokasi (dropdown dari tabel lokasis) -->
                     <div class="space-y-2">
                         <label class="block">
                             <span class="text-sm font-medium text-gray-700">Lokasi</span>
                             <span class="text-red-500 font-bold">*</span>
                         </label>
-                        <input type="text" name="lokasi" value="{{ old('lokasi') }}" placeholder="Contoh: Stadion Utama Gelora Bung Karno" class="input input-bordered w-full @error('lokasi') border-error @enderror" required>
-                        @error('lokasi')
+                        <select name="lokasi_id" class="select select-bordered w-full @error('lokasi_id') border-error @enderror" required>
+                            <option value="" disabled selected>Pilih Lokasi</option>
+                            @foreach($lokasis as $lok)
+                                <option value="{{ $lok->id }}" {{ old('lokasi_id') == $lok->id ? 'selected' : '' }}>
+                                    {{ $lok->nama_lokasi }}
+                                </option>
+                            @endforeach
+                        </select>
+                        @error('lokasi_id')
                             <p class="text-error text-xs">{{ $message }}</p>
                         @enderror
                     </div>

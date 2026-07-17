@@ -132,7 +132,7 @@
                                 <span class="text-xs text-gray-400">{{ \Carbon\Carbon::parse($event->tanggal_waktu)->format('H:i') }} WIB</span>
                             </td>
                             <td class="max-w-xs truncate text-sm text-gray-600">
-                                {{ $event->lokasi }}
+                                {{ $event->lokasiRef->nama_lokasi ?? $event->lokasi ?? '-' }}
                             </td>
                             <td class="text-center font-semibold">
                                 @if($event->status === 'Upcoming')
@@ -263,3 +263,5 @@
     }
 </script>
 @endsection
+
+

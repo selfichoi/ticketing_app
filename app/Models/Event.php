@@ -18,6 +18,7 @@ class Event extends Model
     protected $fillable = [
         'user_id',
         'kategori_id',
+        'lokasi_id',
         'judul',
         'deskripsi',
         'lokasi',
@@ -66,6 +67,14 @@ class Event extends Model
     public function orders()
     {
         return $this->hasMany(Order::class);
+    }
+
+    /**
+     * Relasi ke model Lokasi (Event dimiliki oleh satu Lokasi dari tabel lokasis)
+     */
+    public function lokasiRef()
+    {
+        return $this->belongsTo(Lokasi::class, 'lokasi_id');
     }
 
     // ==========================================
